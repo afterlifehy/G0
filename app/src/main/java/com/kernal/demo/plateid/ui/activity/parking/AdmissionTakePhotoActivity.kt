@@ -464,14 +464,12 @@ class AdmissionTakePhotoActivity : VbBaseActivity<AdmissionTakePhotoViewModel, A
                             }
 
                             override fun rightClick() {
-                                showPrePayDialog(it)
+                                finish()
                             }
 
                         })
                     promptDialog1?.show()
                 }
-            } else {
-                showPrePayDialog(it)
             }
         }
         photoObserver = Observer {
@@ -555,33 +553,6 @@ class AdmissionTakePhotoActivity : VbBaseActivity<AdmissionTakePhotoViewModel, A
                 countDownUtil?.onFinish()
                 placeOrdering = false
             }
-        }
-    }
-
-    fun showPrePayDialog(it: PlaceOrderResultBean) {
-        if (!isFinishing && !isDestroyed) {
-            promptDialog2 = PromptDialog(
-                i18N(com.kernal.demo.base.R.string.下单成功是否预支付),
-                i18N(com.kernal.demo.base.R.string.取消),
-                i18N(com.kernal.demo.base.R.string.确定),
-                object : PromptDialog.PromptCallBack {
-                    override fun leftClick() {
-                        finish()
-                    }
-
-                    override fun rightClick() {
-                        startArouter(ARouterMap.PREPAID, data = Bundle().apply {
-                            putDouble(ARouterMap.PREPAID_MIN_AMOUNT, 1.0)
-                            putString(ARouterMap.PREPAID_CARLICENSE, binding.pvPlate.getPvTxt())
-                            putString(ARouterMap.PREPAID_PARKING_NO, parkingNo)
-                            putString(ARouterMap.PREPAID_ORDER_NO, it.orderNo)
-                            putString(ARouterMap.PREPAID_CAR_COLOR, checkedColor)
-                        })
-                        finish()
-                    }
-
-                })
-            promptDialog2?.show()
         }
     }
 

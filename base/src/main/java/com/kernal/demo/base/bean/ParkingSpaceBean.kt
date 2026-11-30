@@ -14,5 +14,6 @@ data class ParkingSpaceBean(
     var startTime: String = "",
     var streetNo: String = "",
     var timeOut: String = "",
-    var tradeNo: String = ""
+    var tradeNo: String = "",
+    var orderType:String,
 )

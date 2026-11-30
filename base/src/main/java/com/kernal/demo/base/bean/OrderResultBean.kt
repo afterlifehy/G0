@@ -20,7 +20,8 @@ data class OrderBean(
     var startTime: String = "",
     var streetName: String = "",
     var paidAmount: String = "",
-    var isPrinted: String = "1"
+    var isPrinted: String = "1",
+    var orderType: String? = "",
 ) : Parcelable {
     init {
         if (duration.isNullOrEmpty()) {

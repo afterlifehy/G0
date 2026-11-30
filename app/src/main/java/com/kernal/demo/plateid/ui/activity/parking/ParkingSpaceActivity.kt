@@ -75,15 +75,9 @@ import java.util.Locale
 
 @Route(path = ARouterMap.PARKING_SPACE)
 class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParkingSpaceBinding>(), OnClickListener {
-    val sizes = intArrayOf(19, 19)
-    val sizes2 = intArrayOf(19, 19, 19)
+    val sizes = intArrayOf(18, 18)
     val colors = intArrayOf(com.kernal.demo.base.R.color.color_ff666666, com.kernal.demo.base.R.color.color_ff1a1a1a)
     val colors2 = intArrayOf(com.kernal.demo.base.R.color.color_ff666666, com.kernal.demo.base.R.color.color_fff70f0f)
-    val colors3 = intArrayOf(
-        com.kernal.demo.base.R.color.color_ff666666,
-        com.kernal.demo.base.R.color.color_ff1a1a1a,
-        com.kernal.demo.base.R.color.mainColor
-    )
     val styles = arrayOf(TextStyle.NORMAL, TextStyle.BOLD)
 
     var orderNo = ""
@@ -219,12 +213,11 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
         binding.rrlArrears.setOnClickListener(this)
         binding.rrlExitMethod.setOnClickListener(this)
         ClickUtils.applySingleDebouncing(binding.rlCamera, 1000, this)
-        ClickUtils.applySingleDebouncing(binding.rflNotification, 3000, this)
+        ClickUtils.applySingleDebouncing(binding.tvPrintNotice, 3000, this)
         binding.rflReport.setOnClickListener(this)
         binding.rflOnSitePay.setOnClickListener(this)
-        binding.rflPrepaid.setOnClickListener(this)
         ClickUtils.applySingleDebouncing(binding.rflFinish, 1000, this)
-        binding.tvFreePark.setOnClickListener(this)
+        binding.tvFreeParkDetail.setOnClickListener(this)
     }
 
     override fun initData() {
@@ -308,7 +301,7 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                 }
             }
 
-            R.id.rfl_notification -> {
+            R.id.tv_printNotice -> {
                 var rxPermissions = RxPermissions(this@ParkingSpaceActivity)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     rxPermissions.request(Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_SCAN).subscribe {
@@ -327,24 +320,6 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                     putString(ARouterMap.ABNORMAL_CARLICENSE, parkingSpaceBean?.carLicense)
                     putString(ARouterMap.ABNORMAL_CAR_COLOR, carColor)
                 })
-            }
-
-            R.id.rfl_prepaid -> {
-                val startTime = TimeUtils.string2Millis(parkingSpaceBean?.startTime, "yyyy-MM-dd HH:mm:ss")
-                val timeout = System.currentTimeMillis() - startTime
-                if (timeout > 1000 * 60 * 5) {
-                    binding.rflOnSitePay.show()
-                    binding.rflPrepaid.gone()
-                    val strings3 = arrayOf(i18N(com.kernal.demo.base.R.string.停车时长), AppUtil.millisToDate(timeout))
-                    binding.tvTimeoutDuration.text = AppUtil.getSpan(strings3, sizes, colors)
-                } else {
-                    startArouter(ARouterMap.PREPAID, data = Bundle().apply {
-                        putString(ARouterMap.PREPAID_CARLICENSE, parkingSpaceBean!!.carLicense)
-                        putString(ARouterMap.PREPAID_PARKING_NO, parkingSpaceBean!!.parkingNo)
-                        putString(ARouterMap.PREPAID_ORDER_NO, parkingSpaceBean!!.orderNo)
-                        putString(ARouterMap.PREPAID_CAR_COLOR, carColor)
-                    })
-                }
             }
 
             R.id.rfl_onSitePay -> {
@@ -388,7 +363,7 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
 
                     }).build(this@ParkingSpaceActivity).showDailog()
             }
-            R.id.tv_freePark->{
+            R.id.tv_freeParkDetail->{
                 ARouter.getInstance().build(ARouterMap.FREE_PARK_DETAIL).withString(ARouterMap.FREE_PARK_CARLICENSE, carLicense)
                     .withString(ARouterMap.FREE_PARK_BUSINESS_ID, parkingSpaceBean?.orderNo.toString())
                     .withString(ARouterMap.FREE_PARK_CAR_COLOR, parkingSpaceBean?.carColor.toString())
@@ -535,18 +510,13 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                 oweCount = parkingSpaceBean?.historyCount!!
                 binding.tvArrearsNum.text = "${parkingSpaceBean?.historyCount}笔"
                 binding.tvArrearsAmount.text = "${parkingSpaceBean?.historySum}元"
-                val startTime = TimeUtils.string2Millis(parkingSpaceBean?.startTime, "yyyy-MM-dd HH:mm:ss")
-                if (System.currentTimeMillis() - startTime < 1000 * 60 * 5) {
-                    binding.rflOnSitePay.gone()
-                    if (BigDecimal(parkingSpaceBean!!.havePayMoney).toDouble() > 0.0) {
-                        binding.rflPrepaid.gone()
-                    } else {
-                        binding.rflPrepaid.show()
-                    }
-                } else {
-                    binding.rflOnSitePay.show()
-                    binding.rflPrepaid.gone()
+                var string5 = when (parkingSpaceBean?.orderType) {
+                    "0" -> arrayOf("订单类型：", "短时免费停车")
+                    "2" -> arrayOf("订单类型：", "补费")
+                    "9" -> arrayOf("订单类型：", "订单审核中")
+                    else -> arrayOf("订单类型：", "未知订单")
                 }
+                binding.tvOrderType.text = AppUtil.getSpan(string5,sizes, colors)
                 if (isOnsitePay) {
                     val param = HashMap<String, Any>()
                     val jsonobject = JSONObject()
@@ -563,8 +533,8 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                 }
             }
             freeParkLiveData.observe(this@ParkingSpaceActivity) {
-                val strings = arrayOf("剩余免费短停次数：", "${it.remain}次", "  查看记录")
-                binding.tvFreePark.text = AppUtil.getSpan(strings, sizes2, colors3)
+                val strings = arrayOf("剩余免费短停次数：", "${it.remain}次")
+                binding.tvFreePark.text = AppUtil.getSpan(strings, sizes, colors)
             }
             endOrderLiveData.observe(this@ParkingSpaceActivity) {
                 dismissProgressDialog()
