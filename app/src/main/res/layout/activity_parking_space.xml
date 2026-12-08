@@ -115,7 +115,7 @@
             android:id="@+id/tv_timeoutDuration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -125,7 +125,7 @@
             android:id="@+id/tv_orderType"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -134,7 +134,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10">
+            android:layout_marginTop="@dimen/dp_13">
 
             <TextView
                 android:id="@+id/tv_prepayAmount"
@@ -161,7 +161,7 @@
             android:id="@+id/tv_pendingFee"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10"
+            android:layout_marginTop="@dimen/dp_13"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="1"
@@ -170,7 +170,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10">
+            android:layout_marginTop="@dimen/dp_13">
 
             <TextView
                 android:id="@+id/tv_freePark"
@@ -195,7 +195,7 @@
             android:id="@+id/rl_camera"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10">
+            android:layout_marginTop="@dimen/dp_13">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -217,7 +217,48 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10"
+            android:layout_marginTop="@dimen/dp_13"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/离场方式"
+                android:textColor="@color/color_ff666666"
+                android:textSize="@dimen/sp_19" />
+
+            <com.aries.ui.view.radius.RadiusFrameLayout
+                android:id="@+id/rrl_exitMethod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/dp_10"
+                android:paddingEnd="@dimen/dp_10"
+                app:rv_backgroundColor="@color/color_fff0f0f0"
+                app:rv_radius="@dimen/dp_5">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tv_exitMethod"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_toEndOf="@+id/tv_arrearsNum"
+                    android:drawableEnd="@mipmap/ic_arrow_right_small"
+                    android:drawablePadding="@dimen/dp_11"
+                    android:ellipsize="end"
+                    android:gravity="center|end"
+                    android:maxLines="1"
+                    android:textColor="@color/color_ff1a1a1a"
+                    android:textSize="@dimen/sp_19"
+                    tools:text="15.00000000000000000元" />
+            </com.aries.ui.view.radius.RadiusFrameLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dp_13"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -264,46 +305,6 @@
             </com.aries.ui.view.radius.RadiusRelativeLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/dp_10"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/离场方式"
-                android:textColor="@color/color_ff666666"
-                android:textSize="@dimen/sp_19" />
-
-            <com.aries.ui.view.radius.RadiusFrameLayout
-                android:id="@+id/rrl_exitMethod"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="@dimen/dp_10"
-                android:paddingEnd="@dimen/dp_10"
-                app:rv_backgroundColor="@color/color_fff0f0f0"
-                app:rv_radius="@dimen/dp_5">
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/tv_exitMethod"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_gravity="center_vertical|end"
-                    android:layout_toEndOf="@+id/tv_arrearsNum"
-                    android:drawableEnd="@mipmap/ic_arrow_right_small"
-                    android:drawablePadding="@dimen/dp_11"
-                    android:ellipsize="end"
-                    android:gravity="center|end"
-                    android:maxLines="1"
-                    android:textColor="@color/color_ff1a1a1a"
-                    android:textSize="@dimen/sp_19"
-                    tools:text="15.00000000000000000元" />
-            </com.aries.ui.view.radius.RadiusFrameLayout>
-        </LinearLayout>
     </com.aries.ui.view.radius.RadiusLinearLayout>
 
     <LinearLayout

@@ -514,7 +514,7 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                     "0" -> arrayOf("订单类型：", "短时免费停车")
                     "2" -> arrayOf("订单类型：", "补费")
                     "9" -> arrayOf("订单类型：", "订单审核中")
-                    else -> arrayOf("订单类型：", "未知订单")
+                    else -> arrayOf("订单类型：", "补费")
                 }
                 binding.tvOrderType.text = AppUtil.getSpan(string5,sizes, colors)
                 if (isOnsitePay) {
