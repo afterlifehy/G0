@@ -69,6 +69,7 @@ object ARouterMap {
 
     const val DEBT_COLLECTION = "/G0_app/debtCollection"
     const val DEBT_CAR_LICENSE = "carLicense"
+    const val DEBT_CAR_CARCOLOR = "carColor"
 
     const val DEBT_ORDER_DETAIL = "/G0_app/debtOrderDetail"
     const val DEBT_ORDER = "debtOrder"

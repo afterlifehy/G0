@@ -1,10 +1,13 @@
 package com.kernal.demo.plateid.mvvm.repository
 
+import com.blankj.utilcode.util.EncryptUtils
 import com.kernal.demo.base.base.mvvm.BaseRepository
-import com.kernal.demo.base.bean.FeeRateResultBean
+import com.kernal.demo.base.bean.FeeRateBean
 import com.kernal.demo.base.bean.HttpWrapper
+import com.kernal.demo.base.bean.HttpWrapper2
 import com.kernal.demo.base.bean.IncomeCountingBean
 import com.kernal.demo.base.bean.UpdateBean
+import com.kernal.demo.base.util.Constant
 
 class MineRepository : BaseRepository() {
     /**
@@ -24,8 +27,18 @@ class MineRepository : BaseRepository() {
     /**
      * 费率
      */
-    suspend fun feeRate(param: @JvmSuppressWildcards Map<String, Any?>): HttpWrapper<FeeRateResultBean> {
-        return mRTServer.feeRate(param)
+    suspend fun feeRate(roadId: String, appid: String, password: String): HttpWrapper2<List<FeeRateBean>> {
+        val nonce = EncryptUtils.encryptMD5ToString(Math.random().toString()).lowercase()
+        val curTime = (System.currentTimeMillis() / 1000).toString()
+        val checkSum = EncryptUtils.encryptSHA1ToString(password + nonce + curTime).lowercase()
+        val options: Map<String, String> = mapOf(
+            "nonce" to nonce,
+            "curTime" to curTime,
+            "checkSum" to checkSum,
+            "appId" to appid
+        )
+        val fullUrl = "http://roadparking.jtcx.sh.cn/service/parking/config/chargerate/" + roadId
+        return mRTServer.feeRate(fullUrl, options)
     }
 
     /**

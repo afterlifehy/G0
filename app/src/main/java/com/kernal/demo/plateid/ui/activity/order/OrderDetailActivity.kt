@@ -195,6 +195,7 @@ class OrderDetailActivity : VbBaseActivity<OrderDetailViewModel, ActivityOrderDe
 
             R.id.rtv_debtCollection -> {
                 ARouter.getInstance().build(ARouterMap.DEBT_COLLECTION).withString(ARouterMap.DEBT_CAR_LICENSE, order?.carLicense)
+                    .withString(ARouterMap.DEBT_CAR_CARCOLOR, order?.carColor)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).navigation()
             }
 

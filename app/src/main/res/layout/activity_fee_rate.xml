@@ -42,8 +42,8 @@
             app:tl_tab_padding="@dimen/dp_12"
             app:tl_textBold="BOTH"
             app:tl_textSelectColor="@color/white"
-            app:tl_textSelectSize="@dimen/sp_23"
-            app:tl_textSize="@dimen/sp_23"
+            app:tl_textSelectSize="@dimen/sp_22"
+            app:tl_textSize="@dimen/sp_22"
             app:tl_textUnselectColor="@color/white" />
 
         <ImageView

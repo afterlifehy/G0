@@ -228,4 +228,5 @@
     <string name="拍摄照片">拍摄照片</string>
     <string name="提交">提交</string>
     <string name="欠费催缴">欠费催缴</string>
+    <string name="一小时内">1小时内</string>
 </resources>

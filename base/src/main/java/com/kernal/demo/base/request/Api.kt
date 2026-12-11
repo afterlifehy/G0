@@ -87,8 +87,11 @@ interface Api {
     /**
      * 费率查询
      */
-    @POST("S_G0_14")
-    suspend fun feeRate(@Body param: @JvmSuppressWildcards Map<String, Any?>): HttpWrapper<FeeRateResultBean>
+    @GET
+    suspend fun feeRate(
+        @Url url: String,
+        @QueryMap options: @JvmSuppressWildcards Map<String, String>
+    ): HttpWrapper2<List<FeeRateBean>>
 
     /**
      * 版本查询

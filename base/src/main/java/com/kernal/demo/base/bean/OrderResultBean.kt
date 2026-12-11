@@ -22,6 +22,7 @@ data class OrderBean(
     var paidAmount: String = "",
     var isPrinted: String = "1",
     var orderType: String? = "",
+    var carColor:String
 ) : Parcelable {
     init {
         if (duration.isNullOrEmpty()) {

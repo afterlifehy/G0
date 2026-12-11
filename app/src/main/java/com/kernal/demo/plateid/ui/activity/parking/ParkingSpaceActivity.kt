@@ -270,6 +270,7 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                 if (parkingSpaceBean?.historyCount != 0) {
                     startArouter(ARouterMap.DEBT_COLLECTION, data = Bundle().apply {
                         putString(ARouterMap.DEBT_CAR_LICENSE, carLicense)
+                        putString(ARouterMap.DEBT_CAR_CARCOLOR, carColor)
                     })
                 } else {
                     ToastUtil.showBottomToast(i18N(com.kernal.demo.base.R.string.当前车辆没有欠费记录))
@@ -363,7 +364,8 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
 
                     }).build(this@ParkingSpaceActivity).showDailog()
             }
-            R.id.tv_freeParkDetail->{
+
+            R.id.tv_freeParkDetail -> {
                 ARouter.getInstance().build(ARouterMap.FREE_PARK_DETAIL).withString(ARouterMap.FREE_PARK_CARLICENSE, carLicense)
                     .withString(ARouterMap.FREE_PARK_BUSINESS_ID, parkingSpaceBean?.orderNo.toString())
                     .withString(ARouterMap.FREE_PARK_CAR_COLOR, parkingSpaceBean?.carColor.toString())
@@ -516,7 +518,7 @@ class ParkingSpaceActivity : VbBaseActivity<ParkingSpaceViewModel, ActivityParki
                     "9" -> arrayOf("订单类型：", "订单审核中")
                     else -> arrayOf("订单类型：", "补费")
                 }
-                binding.tvOrderType.text = AppUtil.getSpan(string5,sizes, colors)
+                binding.tvOrderType.text = AppUtil.getSpan(string5, sizes, colors)
                 if (isOnsitePay) {
                     val param = HashMap<String, Any>()
                     val jsonobject = JSONObject()

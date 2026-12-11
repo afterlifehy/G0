@@ -28,11 +28,13 @@ import com.kernal.demo.base.ext.startArouter
 import com.kernal.demo.base.util.ToastUtil
 import com.kernal.demo.base.viewbase.VbBaseActivity
 import com.kernal.demo.common.event.RefreshDebtOrderListEvent
+import com.kernal.demo.common.util.Constant
 import com.kernal.demo.common.util.GlideUtils
 import com.kernal.demo.common.view.keyboard.KeyboardUtil
 import com.kernal.demo.common.view.keyboard.MyOnTouchListener
 import com.kernal.demo.common.view.keyboard.MyTextWatcher
 import com.kernal.demo.plateid.R
+import com.kernal.demo.plateid.adapter.CollectionPlateColorAdapter
 import com.kernal.demo.plateid.adapter.DebtCollectionAdapter
 import com.kernal.demo.plateid.databinding.ActivityDebtCollectionBinding
 import com.kernal.demo.plateid.mvvm.viewmodel.DebtCollectionViewModel
@@ -47,6 +49,10 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
     var debtCollectionList: MutableList<DebtCollectionBean> = ArrayList()
     var carLicense = ""
     var simId = ""
+
+    var collectionPlateColorAdapter: CollectionPlateColorAdapter? = null
+    var collectioPlateColorList: MutableList<String> = ArrayList()
+    var checkedColor = ""
 
     @Subscribe(threadMode = ThreadMode.MAIN)
     fun onEvent(refreshDebtOrderListEvent: RefreshDebtOrderListEvent) {
@@ -64,15 +70,31 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
         GlideUtils.instance?.loadImage(binding.layoutNoData.ivNoData, com.kernal.demo.common.R.mipmap.ic_no_data_2)
         binding.layoutNoData.tvNoDataTitle.text = i18N(com.kernal.demo.base.R.string.通过车牌号未查询到欠费订单)
 
-        if (intent.getStringExtra(ARouterMap.DEBT_CAR_LICENSE) != null) {
-            carLicense = intent.getStringExtra(ARouterMap.DEBT_CAR_LICENSE).toString()
-            binding.etSearch.setText(carLicense)
-            binding.etSearch.setSelection(carLicense.length)
-        }
+        collectioPlateColorList.add(Constant.BLUE)
+        collectioPlateColorList.add(Constant.GREEN)
+        collectioPlateColorList.add(Constant.YELLOW)
+        collectioPlateColorList.add(Constant.YELLOW_GREEN)
+        collectioPlateColorList.add(Constant.WHITE)
+        collectioPlateColorList.add(Constant.BLACK)
+        collectioPlateColorList.add(Constant.OTHERS)
+
         binding.rvDebt.setHasFixedSize(true)
         binding.rvDebt.layoutManager = LinearLayoutManager(this)
         debtCollectionAdapter = DebtCollectionAdapter(debtCollectionList, this)
         binding.rvDebt.adapter = debtCollectionAdapter
+
+        binding.rvCarColor.setHasFixedSize(true)
+        binding.rvCarColor.layoutManager = LinearLayoutManager(BaseApplication.instance(), LinearLayoutManager.HORIZONTAL, false)
+        collectionPlateColorAdapter = CollectionPlateColorAdapter(3, collectioPlateColorList, this)
+        binding.rvCarColor.adapter = collectionPlateColorAdapter
+
+        if (intent.getStringExtra(ARouterMap.DEBT_CAR_LICENSE) != null) {
+            carLicense = intent.getStringExtra(ARouterMap.DEBT_CAR_LICENSE).toString()
+            checkedColor = intent.getStringExtra(ARouterMap.DEBT_CAR_CARCOLOR).toString()
+            binding.etSearch.setText(carLicense)
+            binding.etSearch.setSelection(carLicense.length)
+            collectionPlateColorAdapter?.updateColor(checkedColor, collectioPlateColorList.indexOf(checkedColor))
+        }
 
         initKeyboard()
     }
@@ -91,17 +113,6 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
         binding.root.setOnClickListener {
             keyboardUtil.hideKeyboard()
         }
-        keyboardUtil.setCallBack(object : KeyboardUtil.KeyInputCallBack {
-            override fun keyInput(value: String) {
-            }
-
-            override fun keyDelete() {
-            }
-
-            override fun enterKey() {
-                query()
-            }
-        })
     }
 
     override fun initListener() {
@@ -145,6 +156,11 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
                     putParcelable(ARouterMap.DEBT_ORDER, debtCollectionBean)
                 })
             }
+
+            R.id.fl_color -> {
+                checkedColor = v.tag as String
+                collectionPlateColorAdapter?.updateColor(checkedColor, collectioPlateColorList.indexOf(checkedColor))
+            }
         }
     }
 
@@ -159,6 +175,10 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
             ToastUtil.showBottomToast(i18N(com.kernal.demo.base.R.string.车牌长度只能是7位或8位))
             return
         }
+        if (checkedColor.isEmpty()) {
+            ToastUtil.showBottomToast("请选择车牌颜色")
+            return
+        }
         showProgressDialog(20000)
         runBlocking {
             simId = PreferencesDataStore(BaseApplication.instance()).getString(PreferencesKeys.simId)
@@ -166,6 +186,7 @@ class DebtCollectionActivity : VbBaseActivity<DebtCollectionViewModel, ActivityD
             val jsonobject = JSONObject()
             jsonobject["simId"] = simId
             jsonobject["plateId"] = carLicense
+            jsonobject["carColor"] = checkedColor
             param["attr"] = jsonobject
             mViewModel.debtInquiry(param)
         }
